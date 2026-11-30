@@ -216,6 +216,29 @@ class SyntheticRunTests(unittest.TestCase):
         self.assertEqual([row["condition"] for row in predictions], ["F0", "F0"])
         self.assertTrue((self.base / "05_results/metrics/synthetic_test_results.csv").is_file())
 
+    def test_accepts_completed_colab_export_and_reuses_test_report(self):
+        config = self.build_checkpoint()
+        relative = Path("F0/low_resource/seed_42")
+        result = json.loads((self.base / "04_checkpoints" / relative / "results.json").read_text())
+        result["total_seconds"] = 2.0
+        write_json(self.base / "04_checkpoints" / relative / "results.json", result)
+        matched = synthetic_runs.matched_path(self.base, "F0", "low_resource", 42)
+        manifest = self.base / "03_filtered_data/matched/manifests/low_resource/seed_42.json"
+        write_json(manifest, {"setting": "low_resource", "seed": 42, "protocol_id": "fixture",
+                              "artifacts": {matched.relative_to(self.base).as_posix(): file_sha256(matched)}})
+        metrics = self.base / "05_results/metrics" / relative.with_suffix(".json")
+        write_json(metrics, {**result, "module_c_manifest_sha256": file_sha256(manifest),
+                             "config_provenance_sha256": rows_digest([config])})
+        original_export = metrics.read_bytes()
+        with patch("src.synthetic_runs.PROJECT_ROOT", self.root):
+            summary = synthetic_runs.summarize_synthetic(config, self.base)
+        self.assertEqual(summary[0]["actual_augmentation_ratio"], 0.5)
+        self.assertEqual(self.evaluate(config), self.evaluate(config))
+        self.assertEqual(metrics.read_bytes(), original_export)
+        matched.write_text("{}\n")
+        with self.assertRaisesRegex(ValueError, "Matched data changed after training"):
+            self.evaluate(config)
+
     def test_test_reporting_rejects_matched_data_changed_after_training(self):
         config = self.build_checkpoint()
         self.write_matched("F0", [self.synthetic("F0", 7, 0), self.synthetic("F0", 8, 1)])

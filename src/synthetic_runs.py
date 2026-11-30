@@ -111,6 +111,26 @@ def check_matched_counts(base, setting, seed, real_rows, validation_rows, num_cl
     return reference
 
 
+def _validated_colab_export(base, path, result, config):
+    """Verify an existing Colab metrics export against its checkpoint and filtering manifest."""
+    condition, setting, seed = result["condition"], result["setting"], result["seed"]
+    folder = base / "04_checkpoints" / condition / setting / f"seed_{seed}"
+    source = json.loads((folder / "results.json").read_text())
+    relative = Path(setting) / f"seed_{seed}.json"
+    manifest = base / "03_filtered_data/matched/manifests" / relative
+    digest = file_sha256(manifest)
+    require(result == {**source, "module_c_manifest_sha256": digest,
+                       "config_provenance_sha256": rows_digest([config])},
+            f"Existing Colab metrics differ from the checkpoint export: {path}")
+    handoff = json.loads(manifest.read_text())
+    require((handoff["setting"], handoff["seed"], handoff["protocol_id"])
+            == (setting, seed, config["protocol_id"]), f"Wrong filtering manifest: {manifest}")
+    matched = matched_path(base, condition, setting, seed)
+    matched_sha = handoff["artifacts"][matched.relative_to(base).as_posix()]
+    require(file_sha256(matched) == matched_sha, f"Matched data changed after training: {matched}")
+    return matched_sha
+
+
 def run_synthetic(config_path=None, base_path=None, execute=False, conditions=None, settings=None, seeds=None):
     """Preview, or with ``execute=True`` train, the requested F0/F1/F2 runs with the shared trainer."""
     config = load_config(config_path)
@@ -143,7 +163,14 @@ def run_synthetic(config_path=None, base_path=None, execute=False, conditions=No
                   "actual_augmentation_ratio": len(synthetic) / len(real),
                   "classes_below_target": sum(1 for label, target in targets.items()
                                               if int(matched_counts[str(label)]) < target)}
-        write_json(base / "05_results/metrics" / condition / setting / f"seed_{seed}.json", result)
+        metrics_path = base / "05_results/metrics" / condition / setting / f"seed_{seed}.json"
+        saved = json.loads(metrics_path.read_text()) if metrics_path.is_file() else {}
+        if "module_c_manifest_sha256" in saved:
+            require(saved.get("fingerprint") == result["fingerprint"]
+                    and _validated_colab_export(base, metrics_path, saved, config) == synthetic_sha256,
+                    f"Existing Colab run differs: {metrics_path}")
+        else:
+            write_json(metrics_path, result)
         folder = base / "04_checkpoints" / condition / setting / f"seed_{seed}"
         _copy_verified(folder / "validation_predictions.jsonl",
                        base / "05_results/validation_predictions" / condition / setting / f"seed_{seed}.jsonl")
@@ -159,8 +186,13 @@ def summarize_synthetic(config, base):
     rows = []
     for path in sorted((base / "05_results/metrics").glob("F*/*/seed_*.json")):
         result = json.loads(path.read_text())
-        require(result.get("shared_training_policy_sha256") == policy_sha256,
-                f"Cannot aggregate results from a different shared configuration: {path}")
+        if "module_c_manifest_sha256" in result:
+            _validated_colab_export(base, path, result, config)
+            result["actual_augmentation_ratio"] = result["synthetic_count"] / result["real_count"]
+            result["additional_training_seconds"] = result["total_seconds"]
+        else:
+            require(result.get("shared_training_policy_sha256") == policy_sha256,
+                    f"Cannot aggregate results from a different shared configuration: {path}")
         rows.append({key: result.get(key) for key in (
             "setting", "condition", "seed", "macro_f1", "accuracy", "rare_macro_f1", "rare_macro_recall",
             "real_count", "synthetic_count", "training_rows", "actual_augmentation_ratio", "classes_below_target",
@@ -180,8 +212,12 @@ def _synthetic_entry(config, base, setting, seed, condition, policy_sha256):
     require(result.get("status") == "completed"
             and (result.get("setting"), result.get("seed"), result.get("condition")) == (setting, seed, condition),
             f"Incomplete or mislabelled synthetic result: {metrics_path}")
-    require(result.get("shared_training_policy_sha256") == policy_sha256,
-            f"Synthetic result does not match the frozen training policy: {metrics_path}")
+    if "module_c_manifest_sha256" in result:
+        matched_hash = _validated_colab_export(base, metrics_path, result, config)
+    else:
+        require(result.get("shared_training_policy_sha256") == policy_sha256,
+                f"Synthetic result does not match the frozen training policy: {metrics_path}")
+        matched_hash = result.get("matched_data_sha256")
     folder = base / "04_checkpoints" / condition / setting / f"seed_{seed}"
     run_path, source_path = folder / "run_config.json", folder / "results.json"
     require(run_path.is_file() and source_path.is_file(), f"Missing completed checkpoint: {folder}")
@@ -200,7 +236,7 @@ def _synthetic_entry(config, base, setting, seed, condition, policy_sha256):
     num_classes = config["dataset"]["num_classes"]
     ratio = float(config.get("augmentation", {}).get("primary_ratio", 1.0))
     synthetic, _, synthetic_sha256 = load_matched(base, condition, setting, seed, real, validation, num_classes, ratio)
-    require(synthetic_sha256 == result.get("matched_data_sha256"),
+    require(synthetic_sha256 == matched_hash,
             f"Matched data changed after training: {matched_path(base, condition, setting, seed)}")
     require(specification.get("training_rows_sha256") == rows_digest(real + synthetic)
             and specification.get("validation_rows_sha256") == rows_digest(validation),
