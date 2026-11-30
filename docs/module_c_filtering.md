@@ -48,3 +48,7 @@ The first command validates the matched inputs. The second reuses completed
 runs with matching fingerprints. The third checks the full trained matrix and
 reports the held-out results to `05_results/metrics/matched_test_results.csv`.
 The final data, checkpoints and logs live in the shared Drive.
+
+The shared runner also recognizes the completed Colab metrics format. It
+checks the original filtering manifest and checkpoint provenance and leaves
+the saved Colab metrics intact.
