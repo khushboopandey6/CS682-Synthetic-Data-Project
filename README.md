@@ -50,6 +50,17 @@ These totals exclude pilots, interrupted attempts and upstream preparation costs
 - [Literature review](docs/literature_review.md): sourced Module A BANKING77/EDA contribution; other modules' review remains pending.
 - [Results guide](results/metrics/README.md): current reports, audits and historical development results.
 
+## Supplementary F4 experiment
+
+The [F4 versus F2 comparison](docs/f4_combined_filtering.md) is complete:
+eleven new MPS fits, one reused primary F2 checkpoint and twelve test reports.
+F4 intersects the original independent F1/F2 acceptance decisions. Comparisons
+use equal per-intent synthetic counts and preserve the primary results.
+The [notebook](notebooks/04_f4_combined_filtering.ipynb) defaults to analysis only.
+Small verified tables are under
+results/metrics/master_v1/supplementary_f4/f4_vs_f2/; datasets, checkpoints and
+detailed exports use supplementary_f4 under the existing numbered Drive folders.
+
 ## Git and Google Drive
 
 | Destination | Contents |
