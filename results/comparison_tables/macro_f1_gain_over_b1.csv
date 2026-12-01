@@ -1,0 +1,13 @@
+setting,condition,macro_f1_gain_pts
+low_resource,B1,0.0
+low_resource,B2,0.0
+low_resource,B3,0.7613296615649574
+low_resource,F0,1.7517860621209422
+low_resource,F1,1.9421802539577868
+low_resource,F2,1.3840873540086136
+imbalanced,B1,0.0
+imbalanced,B2,-0.633042195349347
+imbalanced,B3,0.26068897333952634
+imbalanced,F0,0.6146720300019837
+imbalanced,F1,0.2956320097302978
+imbalanced,F2,1.2876648756847118
