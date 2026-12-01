@@ -1,5 +1,14 @@
 # Results guide
 
+## Supplementary F4 versus F2
+
+[supplementary_f4/f4_vs_f2](master_v1/supplementary_f4/f4_vs_f2/) contains the
+three-seed score summary, per-seed test scores, paired differences, feasibility
+tables and verification audit. These are separate from primary F0/F1/F2:
+five F2 fits were repeated at the revised matched quotas, and one was reused.
+See [the F4 guide](../../docs/f4_combined_filtering.md) for the completed
+protocol, limitations and exact Drive upload paths.
+
 ## Current Module A results: `master_v1/`
 
 Use the files in [master_v1](master_v1/) for the adopted project protocol:
