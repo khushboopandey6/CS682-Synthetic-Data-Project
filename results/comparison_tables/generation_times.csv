@@ -1,0 +1,7 @@
+setting,seed,gpu,wall_seconds,input_tokens,output_tokens,parsed_examples,log_complete
+low_resource,42,Tesla T4,190.38,639,6663,3850,False
+imbalanced,42,Tesla T4,3102.0,10015,107214,3850,True
+low_resource,123,Tesla T4,2977.59,9972,106009,3850,True
+low_resource,456,Tesla T4,3028.22,9615,106203,3850,True
+imbalanced,123,Tesla T4,3023.28,9776,106194,3850,True
+imbalanced,456,Tesla T4,3020.61,9892,107512,3850,True

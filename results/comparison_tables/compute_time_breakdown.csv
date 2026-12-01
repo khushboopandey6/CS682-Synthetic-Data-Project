@@ -1,0 +1,4 @@
+stage,device,minutes
+"Generate one pool (3,850 queries)",T4 GPU,50.50566666666667
+Filter one pool (F1 + F2),CPU,2.477474569366666
+Train one DistilBERT,T4 GPU,2.967455638987504
