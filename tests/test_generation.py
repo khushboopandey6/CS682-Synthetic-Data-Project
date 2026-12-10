@@ -18,6 +18,7 @@ from src.synthetic_runs import NON_GENERATED_SOURCES, REQUIRED_FIELDS
 
 
 class PromptTests(unittest.TestCase):
+    # Check that few-shot selection is repeatable and only picks from the requested class
     def test_select_few_shot_deterministic_and_class_filtered(self):
         rows = [
             {"id": "train:0", "text": "lost card a", "label": 41},
@@ -50,6 +51,7 @@ class PromptTests(unittest.TestCase):
 
 
 class ParsingTests(unittest.TestCase):
+    # Check that numbering, bullets, quotes, intro text, and 1-word lines are handled properly
     def test_parse_numbered_bulleted_and_quoted_queries(self):
         raw = """
         Here are 5 customer queries:
@@ -112,6 +114,7 @@ class CheckpointAndContractTests(unittest.TestCase):
             "elapsed_sec": 1.25,
         }
 
+    # Check that saving/resuming checkpoints works and matches the downstream data format
     def test_save_and_resume_checkpoint_and_contract_compliance(self):
         res0 = self._sample_result(0, "activate_my_card")
         total = save_generation_checkpoint(
@@ -141,6 +144,7 @@ class CheckpointAndContractTests(unittest.TestCase):
         self.assertEqual(len(resumed), 1)
         self.assertEqual(len(resumed[0]["records"]), 2)
 
+    # Check that per-intent CSV and pool-level JSON cost logs are written with the right totals
     def test_write_generation_cost_log(self):
         results = [
             self._sample_result(0, "activate_my_card"),
