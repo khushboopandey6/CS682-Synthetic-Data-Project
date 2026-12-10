@@ -9,6 +9,7 @@ from pathlib import Path
 from .project_config import read_jsonl, write_json, write_jsonl
 from .prompts import build_prompt, select_few_shot
 
+# Common intro/filler phrases that Qwen sometimes adds even when told not to
 SKIP_PREFIXES = (
     "intent:",
     "note:",
@@ -28,6 +29,8 @@ def load_generator(config):
 
     model_id = config["generation"]["model"]
     tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+
+    # Use faster half-precision (bfloat16/float16) on GPU, or float32 on CPU
     if torch.cuda.is_available():
         dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
     else:
@@ -39,6 +42,7 @@ def load_generator(config):
         device_map="auto" if torch.cuda.is_available() else None,
         trust_remote_code=True,
     )
+    # Put the model in eval mode since we are only generating, not training
     model.eval()
     return model, tokenizer
 
@@ -50,12 +54,17 @@ def parse_generated_queries(response_text):
         line = line.strip()
         if not line:
             continue
+        # Remove leading numbers like "1.", "2)", "(3]"
         line = re.sub(r"^\(?\d+[.)\]]\s*", "", line)
+        # Remove leading bullet points like "-", "*", "•"
         line = re.sub(r"^[-*•]\s+", "", line)
+        # Remove surrounding quotes if the whole query is wrapped in quotes
         line = re.sub(r'^["\'](.+?)["\']$', r"\1", line)
         line = line.strip()
+        # Skip empty lines or tiny 1-word fragments
         if not line or len(line.split()) < 2:
             continue
+        # Skip chatty intro lines like "Here are 10 queries:" or "Note:"
         if line.lower().startswith(SKIP_PREFIXES):
             continue
         queries.append(line)
@@ -76,14 +85,17 @@ def generate_for_intent(
     """Generate synthetic queries for one intent up to raw_budget_per_class."""
     import torch
 
+    # Read generation settings from config (how many queries to make, max tries, etc.)
     budget = int(gen_config["raw_budget_per_class"])
     max_attempts = int(gen_config["max_attempts_per_class"])
     n_few = int(gen_config["few_shot_examples"])
     n_queries = int(gen_config["queries_per_prompt"])
 
+    # Pick 3 real examples for this intent and build the chat prompt
     few_shot = select_few_shot(train_rows, label_id, num_examples=n_few, seed=seed)
     messages = build_prompt(intent_name, few_shot, num_queries=n_queries)
 
+    # Convert the chat messages into token IDs for Qwen
     prompt_text = tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True
     )
@@ -96,8 +108,10 @@ def generate_for_intent(
     attempts_used = 0
     t0 = time.time()
 
+    # Keep generating until we reach our target count (50) or hit max attempts (10)
     while attempts_used < max_attempts and len(records) < budget:
         n_batch = min(batch_attempts, max_attempts - attempts_used)
+        # Set a unique seed per attempt so results are reproducible
         batch_seed = int(seed) * 10000 + int(label_id) * 100 + attempts_used
         torch.manual_seed(batch_seed)
         if torch.cuda.is_available():
@@ -117,6 +131,7 @@ def generate_for_intent(
                 pad_token_id=tokenizer.eos_token_id,
             )
 
+        # Slice out only the newly generated tokens (skip the input prompt tokens)
         gen_seqs = outputs[:, prompt_tokens:]
         decoded = tokenizer.batch_decode(gen_seqs, skip_special_tokens=True)
 
@@ -132,6 +147,7 @@ def generate_for_intent(
                     "tokens": n_tok,
                 }
             )
+            # Clean the generated text into individual queries and save up to the budget
             for query in parse_generated_queries(gen_text):
                 if len(records) >= budget:
                     break
@@ -172,15 +188,18 @@ def save_generation_checkpoint(intent_results, base_path, setting, seed, gen_con
     pool_dir = synthetic_dir / setting
     raw_dir = synthetic_dir / "raw_responses"
 
+    # Save the cleaned synthetic queries that downstream filtering/training will use
     all_records = [rec for res in intent_results for rec in res["records"]]
     write_jsonl(pool_dir / f"seed_{seed}.jsonl", all_records)
 
+    # Also save the raw unparsed Qwen text so we can inspect it later if needed
     all_raw = []
     for res in intent_results:
         for raw in res["raw_responses"]:
             all_raw.append({"label_id": res["label_id"], "intent": res["intent"], **raw})
     write_jsonl(raw_dir / f"{setting}_seed_{seed}.jsonl", all_raw)
 
+    # Save which labels are already done so Colab can resume if it disconnects
     progress = {
         "setting": setting,
         "seed": int(seed),
@@ -202,6 +221,7 @@ def resume_generation(base_path, setting, seed, label_map, budget=50):
     pool_path = pool_dir / f"seed_{seed}.jsonl"
     raw_path = synthetic_dir / "raw_responses" / f"{setting}_seed_{seed}.jsonl"
 
+    # If no progress file exists yet, start fresh
     if not prog_path.is_file():
         return set(), []
 
@@ -211,6 +231,7 @@ def resume_generation(base_path, setting, seed, label_map, budget=50):
     existing_recs = read_jsonl(pool_path) if pool_path.is_file() else []
     existing_raw = read_jsonl(raw_path) if raw_path.is_file() else []
 
+    # Group previously saved records and raw responses back by label ID
     recs_by = defaultdict(list)
     for rec in existing_recs:
         recs_by[rec["label"]].append(rec)
@@ -260,6 +281,7 @@ def write_generation_cost_log(
     run_id = f"{setting}_seed_{seed}_generation"
     model_name = gen_config.get("model", gen_config.get("model_id", "Qwen/Qwen2.5-1.5B-Instruct"))
 
+    # Write one row per intent to the CSV cost log
     csv_path = log_dir / f"{setting}_seed_{seed}.csv"
     fieldnames = [
         "run_id",
@@ -302,6 +324,7 @@ def write_generation_cost_log(
                 }
             )
 
+    # Also write a pool-level JSON summary with total tokens and total runtime
     total_parsed = sum(r["parsed"] for r in intent_results)
     summary = {
         "run_id": run_id,
