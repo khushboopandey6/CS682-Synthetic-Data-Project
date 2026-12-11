@@ -1,5 +1,33 @@
 # Shared experiment protocol
 
+## Supplementary accuracy study
+
+The original DistilBERT experiments remain frozen. The separate configuration
+in configs/roberta_accuracy_pilot.yaml defines a low-resource RoBERTa-base
+study at the same ten real examples per intent and the existing F1 quotas.
+It uses the official fixed validation and test splits. It is an exploratory
+extension after the primary test findings, not a new untouched test benchmark.
+
+The fixed search is three learning rates (1e-5, 2e-5, 5e-5) for B1 and F1 on
+development seed 42. The shared trainer still selects checkpoints by validation
+macro-F1. The common learning rate is selected by equal-weight mean validation
+accuracy across B1 and F1 at those checkpoints; exact ties prefer the lower rate.
+The headline condition is selected on development validation accuracy before
+test access, with validation macro-F1 and then condition name breaking ties.
+
+After selection, seeds 123 and 456 are trained for both conditions. Matching
+seed-42 pilot fits are reused, yielding ten independent fits overall. Every
+condition and seed must finish before the official test set is opened for final
+reporting. The final report includes both conditions, the frozen headline choice,
+accuracy and macro-F1 across all three seeds, hardware/runtime and the gap to
+the published 83.42% accuracy reference. There is no automatic test-driven search
+until that reference is exceeded. Differences in validation supervision and
+training protocol must remain disclosed in cross-study comparisons.
+
+Use scripts/run_backbone_pilot.py to preview; pass --run for local MPS execution.
+All inputs, checkpoints, logs and result exports are isolated under
+artifacts/accuracy_improvement/roberta_base/.
+
 The [master plan](CS682-Master-Project-Document.md) defines the project design and
 roles. [configs/experiment.yaml](../configs/experiment.yaml) is the shared frozen
 configuration. [Data contracts](data_contracts.md) define the released inputs and
