@@ -61,6 +61,21 @@ Small verified tables are under
 results/metrics/master_v1/supplementary_f4/f4_vs_f2/; datasets, checkpoints and
 detailed exports use supplementary_f4 under the existing numbered Drive folders.
 
+## RoBERTa accuracy extension
+
+The [completed RoBERTa-base experiment](docs/roberta_accuracy_experiment.md)
+uses the same low-resource real subsets and existing F1 selections. Across
+seeds 42, 123 and 456, B1 reaches **83.27 ± 1.89% accuracy** and F1 reaches
+**83.69 ± 1.41%**. Validation selects a shared learning rate of **2e-5**;
+maximum 30 epochs and patience 5 are retained.
+
+The [published result tables](results/metrics/master_v1/supplementary_roberta/roberta_base/)
+include the six test entries, three-seed summaries, six validation trials,
+frozen selection and verification audit. This is an exploratory extension
+after the primary findings. Its B1/F1 comparison combines augmentation and
+selection because it has no RoBERTa F0 condition. Checkpoints and detailed
+prediction/probability files remain outside Git.
+
 ## Git and Google Drive
 
 | Destination | Contents |

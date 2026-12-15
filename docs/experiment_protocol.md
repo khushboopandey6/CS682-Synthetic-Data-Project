@@ -2,6 +2,12 @@
 
 ## Supplementary accuracy study
 
+This study is complete: ten independent fits yield six final test entries,
+with the two selected seed-42 pilot fits reused. Validation selects 2e-5 and
+the F1 headline condition. The [completed experiment guide](roberta_accuracy_experiment.md)
+links the frozen configuration, all small result tables and the verification
+audit. The primary DistilBERT results and scientific configuration are unchanged.
+
 The original DistilBERT experiments remain frozen. The separate configuration
 in configs/roberta_accuracy_pilot.yaml defines a low-resource RoBERTa-base
 study at the same ten real examples per intent and the existing F1 quotas.

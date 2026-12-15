@@ -1,5 +1,14 @@
 # Results guide
 
+## Supplementary RoBERTa-base accuracy experiment
+
+[supplementary_roberta/roberta_base](master_v1/supplementary_roberta/roberta_base/)
+contains all six test entries, two three-seed summaries, six validation trials,
+the learning-rate comparison, frozen selection and verification audit.
+The common learning rate is 2e-5; primary DistilBERT settings remain unchanged.
+See [the RoBERTa guide](../../docs/roberta_accuracy_experiment.md) for the
+completed design, artifact paths and reproduction requirements.
+
 ## Supplementary F4 versus F2
 
 [supplementary_f4/f4_vs_f2](master_v1/supplementary_f4/f4_vs_f2/) contains the

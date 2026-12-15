@@ -1,0 +1,7 @@
+condition,setting,seed,learning_rate,accuracy,macro_f1,best_epoch,epochs_run,total_seconds,folder
+B1,low_resource,42,1e-05,0.8168831168831169,0.8132260931377326,27,30,971.4600629169872,04_checkpoints/pilot/lr_1e-05/B1/low_resource/seed_42
+F1,low_resource,42,1e-05,0.8298701298701299,0.8292783812002108,28,30,1539.525948334005,04_checkpoints/pilot/lr_1e-05/F1/low_resource/seed_42
+B1,low_resource,42,2e-05,0.8311688311688312,0.8311283776881041,19,24,721.4436737500073,04_checkpoints/pilot/lr_2e-05/B1/low_resource/seed_42
+F1,low_resource,42,2e-05,0.8428571428571429,0.8424885882092895,21,26,1315.6122257910029,04_checkpoints/pilot/lr_2e-05/F1/low_resource/seed_42
+B1,low_resource,42,5e-05,0.8350649350649351,0.8342672742840217,17,22,666.2310755829967,04_checkpoints/pilot/lr_5e-05/B1/low_resource/seed_42
+F1,low_resource,42,5e-05,0.8389610389610389,0.8363619502683157,14,19,995.967281958001,04_checkpoints/pilot/lr_5e-05/F1/low_resource/seed_42
