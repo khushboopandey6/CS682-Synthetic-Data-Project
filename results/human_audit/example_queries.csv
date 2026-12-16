@@ -1,0 +1,27 @@
+setting,group,intent,text,human_label,better_intent,f2_predicted_intent,f2_confidence
+imbalanced,f1_rejected_duplicate,top_up_by_card_charge,How much extra do I have to pay if I use my credit card abroad?,no,card_payment_fee_charge,top_up_by_card_charge,0.9780866503715516
+imbalanced,f1_rejected_duplicate,get_physical_card,Can you help me reset my physical card password?,no,change_pin,passcode_forgotten,0.9914803504943848
+low_resource,f1_rejected_duplicate,top_up_by_card_charge,Could you clarify if there's an additional fee associated with using my credit card for a top-up?,yes,,top_up_by_card_charge,0.939009130001068
+imbalanced,f1_rejected_duplicate,reverted_card_payment?,Could you help me understand what happened with my recently reversed card payment?,yes,,reverted_card_payment?,0.9803617000579834
+low_resource,f1_rejected_duplicate,verify_my_identity,Is there a particular document required for the identity verification process?,yes,,verify_my_identity,0.93795645236969
+low_resource,f2_accepted,getting_virtual_card,What is the procedure to request a virtual card by mail?,no,,getting_virtual_card,0.9737947583198548
+imbalanced,f2_accepted,pin_blocked,How long will it take before my PIN becomes functional?,no,change_pin,pin_blocked,0.9758062362670898
+imbalanced,f2_accepted,card_about_to_expire,Would it be possible to set up notifications when my card is approaching its expiry date?,yes,,card_about_to_expire,0.9979119896888732
+imbalanced,f2_accepted,terminate_account,I need to get out of this bank and have them close my account immediately.,yes,,terminate_account,0.9874123334884644
+imbalanced,f2_accepted,Refund_not_showing_up,Is there a possibility of the refund being delayed?,yes,,Refund_not_showing_up,0.9973867535591124
+low_resource,f2_rejected_disagree,cash_withdrawal_charge,"What exactly constitutes a ""cash withdrawal"" according to your policy? Shouldn't that align with what customers typically understand as making a deposit?",no,,pending_cash_withdrawal,0.2670024633407593
+low_resource,f2_rejected_disagree,fiat_currency_support,How is it possible to switch my funds from CHF to GBP?,no,exchange_via_app,exchange_via_app,0.2314242720603943
+low_resource,f2_rejected_disagree,topping_up_by_card,How can I make an online payment with my bank card for an extra amount?,no,Transfer_fee_charged,card_payment_fee_charged,0.2090372145175933
+imbalanced,f2_rejected_disagree,card_delivery_estimate,What's the expected arrival time of my latest ATM card shipment?,yes,,card_swallowed,0.942435085773468
+imbalanced,f2_rejected_disagree,balance_not_updated_after_bank_transfer,The £1000 transfer I requested earlier today should be reflected in my statement now right?,yes,,transfer_fee_charged,0.9276840686798096
+low_resource,f2_rejected_disagree,cancel_transfer,My bank transfer has been processed but the amount doesn't match what I intended. Could you help me reverse this transaction?,yes,,card_payment_wrong_exchange_rate,0.1772235184907913
+low_resource,f2_rejected_low_conf,pending_card_payment,I received a notification saying that my card payment wasn't completed successfully. Is there anything wrong with my application?,no,declined_card_payment,pending_card_payment,0.5599218606948853
+imbalanced,f2_rejected_low_conf,card_delivery_estimate,Could you share with me the estimated date of receipt for my recently purchased gift card?,no,,card_delivery_estimate,0.7004121541976929
+low_resource,f2_rejected_low_conf,card_payment_not_recognised,The charge on my recent statement doesn't match any transactions from my usual spending pattern. Do you have any idea how to resolve this?,yes,,card_payment_not_recognised,0.3513059914112091
+low_resource,f2_rejected_low_conf,declined_transfer,I've noticed that my transfers aren't going through recently. How can we troubleshoot this further?,yes,,declined_transfer,0.5908641219139099
+low_resource,f2_rejected_low_conf,exchange_charge,Could you tell me about discounts available during currency exchanges?,yes,,exchange_charge,0.6846761107444763
+low_resource,pilot,exchange_rate,Are there any special fees associated with exchanging money at your bank's offices?,no,exchange_charge,,
+low_resource,pilot,exchange_rate,How many different exchange options are available through your bank's services?,no,,,
+low_resource,pilot,exchange_rate,How do I access the updated exchange rates offered by our bank?,yes,,,
+low_resource,pilot,lost_or_stolen_card,How do I request a replacement card due to loss?,yes,,,
+low_resource,pilot,lost_or_stolen_card,Are there any services available to track down my lost card?,yes,,,

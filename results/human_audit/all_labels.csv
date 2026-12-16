@@ -1,0 +1,241 @@
+audit_id,annotator,label_correct,better_intent,notes
+A121,Khushboo,yes,,
+A056,Khushboo,no,edit_personal_details,
+A007,Khushboo,no,,"Asking about paying online, not topping up the account"
+A005,Khushboo,yes,,
+A086,Khushboo,yes,,
+A126,Khushboo,no,exchange_via_app,
+A176,Khushboo,yes,,
+A066,Khushboo,no,,"Off-topic, asking about a travel visa instead of banking"
+A171,Khushboo,yes,,
+A136,Khushboo,unsure,,Could be request_refund or Refund_not_showing_up
+A002,Khushboo,no,declined_card_payment,
+A101,Khushboo,no,balance_not_updated_after_bank_transfer,
+A041,Khushboo,yes,,
+A021,Khushboo,no,,"Doesn't make sense, virtual cards aren't sent by mail"
+A081,Khushboo,unsure,,"Too vague, doesn't say the payment was declined"
+A046,Khushboo,yes,,
+A116,Khushboo,yes,,
+A026,Khushboo,yes,,
+A008,Khushboo,no,top_up_failed,
+A003,Khushboo,no,,Confuses cash withdrawal with deposit and doesn't ask about fees
+A196,Khushboo,no,,Asks about a gift card instead of a bank card
+A001,Khushboo,yes,,
+A191,Khushboo,yes,,
+A011,Khushboo,no,exchange_charge,
+A031,Khushboo,yes,,
+A106,Khushboo,yes,,
+A111,Khushboo,yes,,
+A141,Khushboo,yes,,
+A181,Khushboo,yes,,
+A156,Khushboo,yes,,
+A076,Khushboo,yes,,
+A131,Khushboo,yes,,
+A016,Khushboo,yes,,
+A091,Khushboo,no,,Doesn't make sense to receive money from an ATM
+A166,Khushboo,no,change_pin,
+A161,Khushboo,yes,,
+A006,Khushboo,yes,,
+A186,Khushboo,yes,,
+A096,Khushboo,unsure,,"Too vague, doesn't mention a pending payment"
+A151,Khushboo,yes,,
+A061,Khushboo,no,card_acceptance,
+A071,Khushboo,unsure,,Asks about account permissions rather than a blocked beneficiary
+A010,Khushboo,no,top_up_by_cash_or_cheque,
+A009,Khushboo,yes,,
+A004,Khushboo,yes,,
+A051,Khushboo,yes,,
+A036,Khushboo,yes,,
+A146,Khushboo,yes,,
+A122,Manikanta,unsure,,Asks about factory-resetting a lost phone (device support vs. account security)
+A057,Manikanta,yes,,
+A007,Manikanta,yes,,
+A005,Manikanta,yes,,
+A087,Manikanta,yes,,
+A127,Manikanta,yes,,
+A177,Manikanta,no,verify_my_identity,"User asks how to complete verification, not reporting a failure"
+A067,Manikanta,yes,,
+A172,Manikanta,yes,,
+A137,Manikanta,yes,,
+A002,Manikanta,unsure,,Could be declined_card_payment or pending_card_payment
+A102,Manikanta,unsure,,Mentions unusual activity and personal info; could be compromised_card or general security
+A042,Manikanta,yes,,
+A022,Manikanta,yes,,
+A082,Manikanta,yes,,
+A047,Manikanta,yes,,
+A117,Manikanta,yes,,
+A027,Manikanta,yes,,
+A008,Manikanta,no,top_up_failed,"Query specifically asks about a failed top-up, not a reverted one"
+A003,Manikanta,no,,"Asks about the definition of cash withdrawal vs. deposit, not withdrawal fees"
+A197,Manikanta,yes,,
+A001,Manikanta,yes,,
+A192,Manikanta,yes,,
+A012,Manikanta,yes,,
+A032,Manikanta,yes,,
+A107,Manikanta,yes,,
+A112,Manikanta,yes,,
+A142,Manikanta,yes,,
+A182,Manikanta,yes,,
+A157,Manikanta,yes,,
+A077,Manikanta,yes,,
+A132,Manikanta,unsure,,Mentions unrecognized transactions generally; could be card_payment_not_recognised or cash_withdrawal_not_recognised
+A017,Manikanta,yes,,
+A092,Manikanta,yes,,
+A167,Manikanta,yes,,
+A162,Manikanta,unsure,,"Too vague; could be top_up_reverted, top_up_failed, or pending_top_up"
+A006,Manikanta,yes,,
+A187,Manikanta,yes,,
+A097,Manikanta,yes,,
+A152,Manikanta,yes,,
+A062,Manikanta,unsure,,Too vague; does not mention a card or specific issue
+A072,Manikanta,no,pending_transfer,"Query is about viewing pending transfers, not a lost or stolen phone"
+A010,Manikanta,no,top_up_by_cash_or_cheque,"Query is about adding cash/topping up, not supported cards or currencies"
+A009,Manikanta,yes,,
+A004,Manikanta,yes,,
+A052,Manikanta,yes,,
+A037,Manikanta,yes,,
+A147,Manikanta,yes,,
+A123,Danush,yes,,
+A058,Danush,yes,,
+A007,Danush,no,Transfer_fee_charged,
+A005,Danush,yes,,
+A088,Danush,no,,
+A128,Danush,yes,,
+A178,Danush,yes,,
+A068,Danush,yes,,
+A173,Danush,yes,,
+A138,Danush,yes,,
+A002,Danush,no,declined_card_payment,
+A103,Danush,yes,,
+A043,Danush,no,card_payment_fee_charge,
+A023,Danush,no,change_pin,
+A083,Danush,yes,,
+A048,Danush,yes,,
+A118,Danush,yes,,
+A028,Danush,yes,,
+A008,Danush,no,top_up_failed,
+A003,Danush,unsure,,
+A198,Danush,yes,,
+A001,Danush,yes,,
+A193,Danush,yes,,
+A013,Danush,yes,,
+A033,Danush,yes,,
+A108,Danush,yes,,
+A113,Danush,no,getting_physical_card,
+A143,Danush,unsure,,
+A183,Danush,yes,,
+A158,Danush,yes,,
+A078,Danush,yes,,
+A133,Danush,yes,,
+A018,Danush,unsure,,
+A093,Danush,yes,,
+A168,Danush,yes,,
+A163,Danush,yes,,
+A006,Danush,yes,,
+A188,Danush,yes,,
+A098,Danush,yes,,
+A153,Danush,yes,,
+A063,Danush,no,pending_transfer,
+A073,Danush,yes,,
+A010,Danush,no,top_up_by_cash_or_cheque,
+A009,Danush,yes,,
+A004,Danush,yes,,
+A053,Danush,yes,,
+A038,Danush,yes,,
+A148,Danush,yes,,
+A124,Gnaneswarudu,yes,,
+A059,Gnaneswarudu,yes,,
+A007,Gnaneswarudu,no,,"Asks about paying online with the card, not about adding money to the account."
+A005,Gnaneswarudu,yes,,
+A089,Gnaneswarudu,yes,,
+A129,Gnaneswarudu,unsure,,
+A179,Gnaneswarudu,yes,,
+A069,Gnaneswarudu,unsure,,
+A174,Gnaneswarudu,no,verify_my_identity,"Asks whether their details are being checked properly, not about a verification that failed."
+A139,Gnaneswarudu,yes,,
+A002,Gnaneswarudu,no,declined_card_payment,"The card payment didn't go through, so it was declined, not pending."
+A104,Gnaneswarudu,yes,,
+A044,Gnaneswarudu,yes,,
+A024,Gnaneswarudu,unsure,,
+A084,Gnaneswarudu,no,compromised_card ,"The bank flagged fraud on the card, so the card may be compromised; it's not about one unknown payment."
+A049,Gnaneswarudu,yes,,
+A119,Gnaneswarudu,no,top_up_failed,The top-up didn't go through; nothing says it was completed and then reversed.
+A029,Gnaneswarudu,yes,,
+A008,Gnaneswarudu,no,top_up_failed,"Says the top-up attempt failed, not that it went through and was reversed."
+A003,Gnaneswarudu,unsure,,
+A199,Gnaneswarudu,yes,,
+A001,Gnaneswarudu,yes,,
+A194,Gnaneswarudu,yes,,
+A014,Gnaneswarudu,no,transfer_fee_charged,"Asks about transfer fees in general, not fees for topping up by bank transfer."
+A034,Gnaneswarudu,yes,,
+A109,Gnaneswarudu,yes,,
+A114,Gnaneswarudu,yes,,
+A144,Gnaneswarudu,yes,,
+A184,Gnaneswarudu,unsure,,
+A159,Gnaneswarudu,yes,,
+A079,Gnaneswarudu,yes,,
+A134,Gnaneswarudu,yes,,
+A019,Gnaneswarudu,no,edit_personal_details,"Wants to change the email on the account, which is editing personal details, not linking a card."
+A094,Gnaneswarudu,yes,,
+A169,Gnaneswarudu,no,verify_my_identity,"Waiting for the verification result, which is checking on a verification, not one that failed."
+A164,Gnaneswarudu,yes,,
+A006,Gnaneswarudu,yes,,
+A189,Gnaneswarudu,yes,,
+A099,Gnaneswarudu,yes,,
+A154,Gnaneswarudu,yes,,
+A064,Gnaneswarudu,unsure,,
+A074,Gnaneswarudu,yes,,
+A010,Gnaneswarudu,no,top_up_by_cash_or_cheque,"Asks how to add cash to the account, not which cards or currencies are supported."
+A009,Gnaneswarudu,yes,,
+A004,Gnaneswarudu,yes,,
+A054,Gnaneswarudu,yes,,
+A039,Gnaneswarudu,unsure,,
+A149,Gnaneswarudu,unsure,,
+A125,Rufina,yes,,
+A060,Rufina,yes,,
+A007,Rufina,unsure,,could be a top-up or just an online payment
+A005,Rufina,yes,,
+A090,Rufina,yes,,
+A130,Rufina,yes,,
+A180,Rufina,yes,,
+A070,Rufina,no,declined_cash_withdrawal,"withdrawal failed, not a transfer"
+A175,Rufina,yes,,
+A140,Rufina,yes,,
+A002,Rufina,no,declined_card_payment,"payment failed, not pending"
+A105,Rufina,unsure,,no card payment mentioned; could be exchange rate or cash withdrawal rate
+A045,Rufina,yes,,
+A025,Rufina,yes,,
+A085,Rufina,yes,,
+A050,Rufina,no,,"display/viewing problem, not an unknown payment; no clear intent"
+A120,Rufina,yes,,
+A030,Rufina,no,lost_or_stolen_card,"card is lost/stolen, not faulty"
+A008,Rufina,no,top_up_failed,"failed, not reverted"
+A003,Rufina,no,,"asks for a definition, not about a charge; no clear intent"
+A200,Rufina,yes,,
+A001,Rufina,yes,,
+A195,Rufina,yes,,
+A015,Rufina,yes,,
+A035,Rufina,unsure,,"only wants confirmation, no missing money; could be pending transfer"
+A110,Rufina,yes,,
+A115,Rufina,yes,,
+A145,Rufina,yes,,
+A185,Rufina,yes,,
+A160,Rufina,yes,,
+A080,Rufina,unsure,,no top-up mentioned
+A135,Rufina,no,declined_cash_withdrawal,"ATM refusal, not an unknown payment"
+A020,Rufina,unsure,,could equally be failed transfer
+A095,Rufina,yes,,
+A170,Rufina,yes,,
+A165,Rufina,no,transfer_timing,"general timing question, no missing balance"
+A006,Rufina,yes,,
+A190,Rufina,yes,,
+A100,Rufina,no,,not about rates; its related to exchange through app or fiat currency support
+A155,Rufina,yes,,
+A065,Rufina,no,,"cash deposit problem, nothing about PIN"
+A075,Rufina,yes,,
+A010,Rufina,no,top_up_by_cash_or_cheque,"asks how to add cash, not which cards/currencies"
+A009,Rufina,yes,,
+A004,Rufina,yes,,
+A055,Rufina,yes,,
+A040,Rufina,yes,,
+A150,Rufina,yes,,
