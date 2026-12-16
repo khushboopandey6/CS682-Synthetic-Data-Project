@@ -1,0 +1,13 @@
+setting,metric,filter,validation_mean,test_mean,chosen_on_validation,best_on_test
+low_resource,macro_f1,F0,81.15141512908717,81.53698894176472,True,False
+low_resource,macro_f1,F1,80.163444583631,81.72738313360158,False,True
+low_resource,macro_f1,F2,80.54678684546484,81.16929023365239,False,False
+imbalanced,macro_f1,F0,82.70821052684282,82.67607113684335,False,False
+imbalanced,macro_f1,F1,82.71702008918732,82.35703111657168,False,False
+imbalanced,macro_f1,F2,83.24313906854707,83.34906398252609,True,True
+low_resource,rare_class_f1,F0,81.81176725904594,79.1061361026634,True,True
+low_resource,rare_class_f1,F1,79.5719791612644,78.91406550794137,False,False
+low_resource,rare_class_f1,F2,79.80787363344012,78.21791079682173,False,False
+imbalanced,rare_class_f1,F0,73.57765461996628,71.79046133863383,False,False
+imbalanced,rare_class_f1,F1,73.01752801340004,71.28637557389717,False,False
+imbalanced,rare_class_f1,F2,74.8965600746684,74.50226412871012,True,True

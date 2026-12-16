@@ -1,0 +1,13 @@
+setting,condition,n_runs_used,priced_hardware,train_minutes,train_cost_usd,note
+low_resource,B1,3,"Apple silicon (priced at T4 rate, approximate)",3.768703565697393,0.02198410413323479,
+low_resource,B2,3,"Apple silicon (priced at T4 rate, approximate)",3.768703565697393,0.02198410413323479,same fits as B1 (B2 = B1 when classes are balanced)
+low_resource,B3,3,"Apple silicon (priced at T4 rate, approximate)",6.645007850670825,0.03876254579557981,
+low_resource,F0,2,Tesla T4,2.5558362717416645,0.014909044918493044,1 non-T4 run(s) left out
+low_resource,F1,3,Tesla T4,2.415500398566671,0.014090418991638912,
+low_resource,F2,2,Tesla T4,2.150883957725005,0.012546823086729195,1 non-T4 run(s) left out
+imbalanced,B1,3,"Apple silicon (priced at T4 rate, approximate)",5.8282865546397975,0.033998338235398814,
+imbalanced,B2,3,"Apple silicon (priced at T4 rate, approximate)",6.1515208140843445,0.03588387141549201,
+imbalanced,B3,3,"Apple silicon (priced at T4 rate, approximate)",11.840961050248653,0.06907227279311715,
+imbalanced,F0,3,Tesla T4,3.9975175754722287,0.023318852523588,
+imbalanced,F1,3,Tesla T4,2.9379576348611107,0.017138086203356478,
+imbalanced,F2,3,Tesla T4,3.337640979388899,0.019469572379768575,
