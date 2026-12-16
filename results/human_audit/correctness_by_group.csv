@@ -1,0 +1,10 @@
+setting,group,group_name,n,yes,no,unsure,correct_rate,ci_low,ci_high,correct_rate_strict
+low_resource,f2_accepted,kept by F2,35,30,1,4,0.967741935483871,0.8380554282383037,0.9942829259130554,0.8571428571428571
+low_resource,f2_rejected_disagree,F2 rejected: teacher predicted another intent,35,14,15,6,0.4827586206896552,0.3138581933079522,0.6556926202943085,0.4
+low_resource,f2_rejected_low_conf,F2 rejected: teacher not confident,15,12,1,2,0.9230769230769231,0.6668546607175265,0.9862899336203037,0.8
+low_resource,f1_rejected_duplicate,F1 rejected: duplicate,10,10,0,0,1.0,0.7224598312333834,1.0,1.0
+low_resource,pilot,generation pilot,10,6,2,2,0.75,0.40926987910258916,0.9285223111419724,0.6
+imbalanced,f2_accepted,kept by F2,35,32,1,2,0.9696969696969697,0.8468093832683193,0.9946307279103482,0.9142857142857143
+imbalanced,f2_rejected_disagree,F2 rejected: teacher predicted another intent,35,18,12,5,0.6,0.42320052498273836,0.7540960567391659,0.5142857142857142
+imbalanced,f2_rejected_low_conf,F2 rejected: teacher not confident,15,13,1,1,0.9285714285714286,0.6853073044604219,0.9872781138877085,0.8666666666666667
+imbalanced,f1_rejected_duplicate,F1 rejected: duplicate,10,8,2,0,0.8,0.49015684672072335,0.9433190520193067,0.8
