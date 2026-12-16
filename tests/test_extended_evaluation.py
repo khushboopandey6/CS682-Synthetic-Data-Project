@@ -59,3 +59,17 @@ def test_validation_selection_uses_validation_not_test():
     chosen = sel[sel.chosen_on_validation]
     assert set(chosen["filter"]) == {"F1"}        # best on validation
     assert set(sel[sel.best_on_test]["filter"]) == {"F0"}  # even though F0 is best on test
+
+
+def test_rare_confusion_rows_add_up_to_100():
+    rare = ee.load_rare_ids()
+    labels = np.repeat(np.arange(ee.NUM_LABELS), 2)
+    wrong = labels.copy()
+    wrong[::2] = 0  # half of every intent's queries predicted as intent 0
+    preds = {("F2", "imbalanced", s): pd.DataFrame({"true_label": labels, "predicted_label": wrong})
+             for s in ee.SEEDS}
+    table = ee.rare_confusion_table(preds, "F2")
+    assert table.shape == (len(rare), len(rare) + 1)
+    assert np.allclose(table.sum(axis=1), 100)
+    # intent 0 is not rare, so the wrong half lands in the "other" column
+    assert np.allclose(table[:, -1], 50)

@@ -316,3 +316,64 @@ def validation_selection(val_recomputed, test_recomputed, metric="macro_f1"):
                          "validation_mean": val.loc[(setting, c)], "test_mean": test.loc[(setting, c)],
                          "chosen_on_validation": c == best_val, "best_on_test": c == best_test})
     return pd.DataFrame(rows)
+
+
+# ---------- figure: rare-intent confusion matrix, B1 vs F2 ----------
+
+def rare_confusion_table(preds, condition, setting="imbalanced"):
+    """Rows: the 15 rare intents. Columns: the same 15 + 'other' (predicted as any non-rare intent).
+    Values are the share (%) of that intent's test queries, over all 3 seeds (3 x 40 = 120 per row)."""
+    rare = load_rare_ids()
+    cm = summed_confusion(preds, condition, setting)
+    sub = cm[np.ix_(rare, rare)].astype(float)
+    other = cm[rare].sum(axis=1) - sub.sum(axis=1)
+    table = np.column_stack([sub, other])
+    return table / cm[rare].sum(axis=1, keepdims=True) * 100
+
+
+def plot_rare_confusion(preds, out_dir, setting="imbalanced", conditions=("B1", "F2")):
+    """Side-by-side heatmaps of where the rare intents' test queries end up."""
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
+
+    names = load_label_names()
+    rare = load_rare_ids()
+    labels = [names[i].replace("_", " ") for i in rare]
+    cols = labels + ["other (non-rare)"]
+    cmap = LinearSegmentedColormap.from_list("f2", ["#FFFFFF", "#840029"])
+
+    fig, axes = plt.subplots(1, len(conditions), figsize=(17, 8.2), sharey=True,
+                             gridspec_kw={"wspace": 0.06})
+    for ax, cond in zip(axes, conditions):
+        t = rare_confusion_table(preds, cond, setting)
+        im = ax.imshow(t, cmap=cmap, vmin=0, vmax=100, aspect="auto")
+        for r in range(t.shape[0]):
+            for c in range(t.shape[1]):
+                if t[r, c] >= 3:
+                    ax.text(c, r, f"{t[r, c]:.0f}", ha="center", va="center", fontsize=7.5,
+                            color="white" if t[r, c] > 55 else "#222222")
+        diag = np.trace(t[:, :len(rare)]) / len(rare)
+        ax.set_title(f"{cond}  (correct on average: {diag:.1f}%)", fontsize=12, loc="left")
+        ax.set_xticks(range(len(cols)))
+        ax.set_xticklabels(cols, rotation=60, ha="right", fontsize=8)
+        ax.set_yticks(range(len(labels)))
+        ax.set_yticklabels(labels, fontsize=8.5)
+        ax.tick_params(length=0)
+        ax.axvline(len(rare) - 0.5, color="#888888", lw=0.8)
+        for s in ax.spines.values():
+            s.set_visible(False)
+        ax.set_xlabel("predicted intent", fontsize=10)
+    axes[0].set_ylabel("true intent (rare)", fontsize=10)
+    cbar = fig.colorbar(im, ax=axes, fraction=0.025, pad=0.01)
+    cbar.set_label("% of that intent's test queries (3 seeds x 40)", fontsize=9)
+    cbar.outline.set_visible(False)
+    fig.suptitle("Where do the 15 rare intents end up? Imbalanced setting, summed over 3 seeds",
+                 x=0.06, ha="left", fontsize=13)
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    name = f"fig_rare_confusion_{'_vs_'.join(c.lower() for c in conditions)}"
+    fig.savefig(out_dir / f"{name}.png", dpi=300, bbox_inches="tight")
+    fig.savefig(out_dir / f"{name}.svg", bbox_inches="tight")
+    plt.close(fig)
+    return out_dir / f"{name}.png"
