@@ -1,0 +1,16 @@
+true_intent,predicted_as,true_is_rare,B1,F0,F2
+why_verify_identity,verify_my_identity,False,32,43,34
+verify_my_identity,why_verify_identity,False,53,15,40
+beneficiary_not_allowed,failed_transfer,False,21,24,23
+wrong_exchange_rate_for_cash_withdrawal,cash_withdrawal_charge,False,22,20,21
+request_refund,Refund_not_showing_up,False,30,13,19
+card_arrival,card_delivery_estimate,False,18,18,23
+fiat_currency_support,exchange_via_app,False,15,14,23
+unable_to_verify_identity,verify_my_identity,False,19,7,23
+card_payment_wrong_exchange_rate,wrong_exchange_rate_for_cash_withdrawal,False,31,7,11
+transfer_timing,balance_not_updated_after_bank_transfer,False,13,23,13
+fiat_currency_support,supported_cards_and_currencies,False,16,16,16
+disposable_card_limits,get_disposable_virtual_card,False,16,11,18
+compromised_card,lost_or_stolen_card,False,9,15,21
+pending_transfer,transfer_timing,False,15,14,16
+top_up_reverted,top_up_failed,False,18,13,12
