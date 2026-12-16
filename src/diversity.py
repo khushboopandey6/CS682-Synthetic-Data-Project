@@ -187,3 +187,61 @@ def filter_effect(per_corpus):
                              "mean_diff": float(np.mean(diffs)),
                              "seeds_more_diverse_than_F0": int(sum(more_diverse))})
     return pd.DataFrame(rows)
+
+
+# ---------- figure ----------
+
+PLOT_METRICS = [("distinct_2", "distinct-2 (higher = more varied)"),
+                ("self_bleu", "self-BLEU (lower = more varied)"),
+                ("embedding_spread", "embedding spread (higher = more varied)")]
+
+
+def plot_diversity(summary, out_dir):
+    """Dot plot, mean +/- std over 3 seeds: one row per setting, one column per metric.
+    Same colours as the other project figures; real data in light grey as a reference."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from src.visualization import COLORS, GRID, SETTING_TITLES, TEXT
+
+    metrics = [(m, t) for m, t in PLOT_METRICS if f"{m}_mean" in summary.columns]
+    sources = ["real", "F0", "F1", "F2"]
+    names = {"real": "real (reference)", "F0": "F0 unfiltered", "F1": "F1 dedup", "F2": "F2 classifier"}
+    colors = {**COLORS, "real": "#B5B9BE"}
+
+    fig, axes = plt.subplots(len(SETTINGS), len(metrics), figsize=(5.2 * len(metrics), 6.4),
+                             sharey=True, squeeze=False)
+    for r, setting in enumerate(SETTINGS):
+        part = summary[summary["setting"] == setting].set_index("source")
+        for c, (m, title) in enumerate(metrics):
+            ax = axes[r, c]
+            for i, src in enumerate(sources[::-1]):
+                mean, std = part.loc[src, f"{m}_mean"], part.loc[src, f"{m}_std"]
+                ax.errorbar(mean, i, xerr=std, fmt="o", ms=9, color=colors[src],
+                            ecolor=colors[src], elinewidth=2, capsize=4)
+                ax.annotate(f"{mean:.3f}", (mean, i), xytext=(0, 9), textcoords="offset points",
+                            ha="center", fontsize=10, color=TEXT)
+            ax.set_yticks(range(len(sources)))
+            ax.set_yticklabels([names[s] for s in sources[::-1]])
+            ax.set_ylim(-0.6, len(sources) - 0.3)
+            ax.grid(axis="x", color=GRID, lw=1)
+            ax.set_axisbelow(True)
+            ax.tick_params(axis="y", length=0)
+            if r == 0:
+                ax.set_title(title, fontsize=13, loc="left")
+            if c == 0:
+                ax.set_ylabel(SETTING_TITLES[setting], fontsize=12)
+            lo = min(part.loc[s, f"{m}_mean"] - part.loc[s, f"{m}_std"] for s in sources)
+            hi = max(part.loc[s, f"{m}_mean"] + part.loc[s, f"{m}_std"] for s in sources)
+            pad = (hi - lo) * 0.15
+            ax.set_xlim(lo - pad, hi + pad)
+    fig.suptitle("Diversity of the matched training sets (mean ± std over 3 seeds)",
+                 x=0.02, ha="left", fontsize=15)
+    fig.tight_layout()
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_dir / "fig_diversity_by_filter.png", dpi=300, bbox_inches="tight")
+    fig.savefig(out_dir / "fig_diversity_by_filter.svg", bbox_inches="tight")
+    plt.close(fig)
+    return out_dir / "fig_diversity_by_filter.png"

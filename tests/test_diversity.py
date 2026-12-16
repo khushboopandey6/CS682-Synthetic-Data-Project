@@ -63,3 +63,14 @@ def test_filter_effect_direction_for_self_bleu():
     sb = eff[(eff.metric == "self_bleu") & (eff.setting == "low_resource")].set_index("comparison")
     assert sb.loc["F2 - F0", "seeds_more_diverse_than_F0"] == 0   # higher self-BLEU = less diverse
     assert sb.loc["F1 - F0", "seeds_more_diverse_than_F0"] == 3
+
+
+def test_plot_diversity_writes_png_and_svg(tmp_path):
+    rows = []
+    for setting in dv.SETTINGS:
+        for i, src in enumerate(["real", "F0", "F1", "F2"]):
+            rows.append({"setting": setting, "source": src,
+                         "distinct_2_mean": 0.8 + i / 100, "distinct_2_std": 0.01,
+                         "self_bleu_mean": 0.2 - i / 100, "self_bleu_std": 0.01})
+    path = dv.plot_diversity(pd.DataFrame(rows), tmp_path)   # no embedding columns: 2 panels only
+    assert path.exists() and path.with_suffix(".svg").exists()
